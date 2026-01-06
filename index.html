@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CloudCompass</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <h1>☁️ CloudCompass</h1>
+    <p>Smart Cloud Decisions. Explained, Not Assumed.</p>
+  </header>
+
+  <main class="card">
+    <h2>Find Your Ideal Cloud Provider</h2>
+
+    <form id="cloudForm">
+      <div class="grid">
+        <div>
+          <label>Budget</label>
+          <select id="budget">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Project Type</label>
+          <select id="project">
+            <option value="student">Student</option>
+            <option value="startup">Startup</option>
+            <option value="enterprise">Enterprise</option>
+            <option value="ai">AI / ML</option>
+            <option value="web">Web App</option>
+            <option value="data">Data Analytics</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Experience Level</label>
+          <select id="experience">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="expert">Expert</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Region</label>
+          <select id="region">
+            <option value="india">India</option>
+            <option value="global">Global</option>
+            <option value="us">United States</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="primary-btn">
+        🔍 Get Recommendation
+      </button>
+    </form>
+
+    <section id="result"></section>
+  </main>
+
+  <footer>
+    <p>CloudCompass • Decision Support System</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+  <body>
+  <div class="page-wrapper">
+
+    <!-- tumhara existing content -->
+    <form id="cloudForm">...</form>
+    <div id="result"></div>
+
+  </div>
+</body>
+
+</body>
+</html>
