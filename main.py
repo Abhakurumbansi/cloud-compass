@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 from pydantic import BaseModel
 
 from decision_engine import evaluate_cloud
@@ -23,11 +23,22 @@ class CloudEvaluationRequest(BaseModel):
 # -----------------------------
 # Frontend
 # -----------------------------
-app.mount("/static", StaticFiles(directory="frontend"), name="static")
+ROOT = Path(__file__).resolve().parent
+
+
+@app.get('/static/style.css')
+def stylesheet():
+    return FileResponse(ROOT / 'style.css', media_type='text/css')
+
+
+@app.get('/static/script.js')
+def javascript():
+    return FileResponse(ROOT / 'script.js', media_type='application/javascript')
+
 
 @app.get("/")
 def index():
-    return FileResponse("frontend/index.html")
+    return FileResponse(ROOT / 'index.html')
 
 # -----------------------------
 # API (FINAL – PHASE 1 + 2 + 3)
